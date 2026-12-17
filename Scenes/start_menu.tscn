@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bgh2yr48ui3k6"]
+
+[ext_resource type="Script" uid="uid://clpk57wmpp4x2" path="res://Scripts/start_menu.gd" id="1_juhg0"]
+
+[node name="StartMenu" type="Control" unique_id=1001162667]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -68.0
+offset_right = 5.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_juhg0")
+
+[node name="StartButton" type="Button" parent="." unique_id=1123389885]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 581.0
+offset_right = 461.0
+offset_bottom = 687.0
+theme_override_font_sizes/font_size = 36
+text = "Начать"
+
+[node name="ExitButton" type="Button" parent="." unique_id=1445090153]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 746.0
+offset_right = 461.0
+offset_bottom = 852.0
+theme_override_font_sizes/font_size = 36
+text = "Выйти"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

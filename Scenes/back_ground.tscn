@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://0t5wdoihqgxl"]
+
+[node name="BackGround" type="ParallaxBackground" unique_id=2003243412]
