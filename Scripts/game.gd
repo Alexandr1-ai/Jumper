@@ -41,15 +41,19 @@ func _ready() -> void:
 		spawn_next()
 
 func _process(_delta: float) -> void:
+	if platforms == null or _platform_scene == null:
+		return
+
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return
 
-	var threshold := cam.global_position.y - spawn_ahead
+	var cam_local := platforms.to_local(cam.get_screen_center_position())
+	var threshold := cam_local.y - spawn_ahead
 	while _last_spawn_y > threshold:
 		spawn_next()
 
-	cleanup(cam)
+	cleanup(cam_local.y)
 
 func spawn_next() -> void:
 	var new_x := clampf(
@@ -70,8 +74,8 @@ func spawn_platform(pos: Vector2) -> void:
 	if p.has_method("setup"):
 		p.setup(randf() < 0.25)
 
-func cleanup(cam: Camera2D) -> void:
-	var despawn_y := cam.global_position.y + despawn_margin
+func cleanup(cam_local_y: float) -> void:
+	var despawn_y := cam_local_y + despawn_margin
 	for child in platforms.get_children():
 		if child is Node2D and child.position.y > despawn_y:
 			child.queue_free()

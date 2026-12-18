@@ -501,10 +501,9 @@ height = 28.0
 script = ExtResource("1_wowpa")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=144176182]
-scroll_scale = Vector2(0.2, 0.2)
 scroll_offset = Vector2(841, 815)
 repeat_size = Vector2(576, 324)
-repeat_times = 3
+repeat_times = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=549020003]
 texture = ExtResource("1_qxrlw")
@@ -529,7 +528,7 @@ position = Vector2(-6, -5)
 rect = Rect2(-10, -10, 32, 32)
 
 [node name="Platforms" type="Node2D" parent="." unique_id=2005756592]
-position = Vector2(285, 213)
+position = Vector2(289, 187)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=645936353 node_paths=PackedStringArray("player")]
 position = Vector2(289, 187)

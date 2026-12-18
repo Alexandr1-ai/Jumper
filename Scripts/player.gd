@@ -6,6 +6,7 @@ const FALL_DEATH_MARGIN := 80.0
 
 var health: int = 3
 var _invulnerable: bool = false
+var _dead: bool = false
 
 func _ready() -> void:
 	add_to_group("player")
@@ -31,28 +32,45 @@ func _physics_process(delta: float) -> void:
 	_check_fall_death()
 
 func _check_fall_death() -> void:
+	if _dead:
+		return
+
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return
 
+	var center := cam.get_screen_center_position()
 	var view_size := get_viewport_rect().size
 	var half_w := view_size.x / 2.0 / cam.zoom.x
 	var half_h := view_size.y / 2.0 / cam.zoom.y
 
-	if global_position.y > cam.global_position.y + half_h + FALL_DEATH_MARGIN:
+	if global_position.y > center.y + half_h + FALL_DEATH_MARGIN:
 		die()
 		return
-	if global_position.x < cam.global_position.x - half_w - FALL_DEATH_MARGIN:
+	if global_position.x < center.x - half_w - FALL_DEATH_MARGIN:
 		die()
 		return
-	if global_position.x > cam.global_position.x + half_w + FALL_DEATH_MARGIN:
+	if global_position.x > center.x + half_w + FALL_DEATH_MARGIN:
 		die()
 
 func _on_screen_exited() -> void:
+	if _dead:
+		return
+
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		die()
+		return
+
+	var center := cam.get_screen_center_position()
+	var half_h := get_viewport_rect().size.y / 2.0 / cam.zoom.y
+	if global_position.y < center.y - half_h:
+		return
+
 	die()
 
 func _item_health(amount: int) -> void:
-	if _invulnerable:
+	if _dead or _invulnerable:
 		return
 	_invulnerable = true
 	health -= amount
@@ -67,5 +85,9 @@ func _item_health(amount: int) -> void:
 	_invulnerable = false
 
 func die() -> void:
+	if _dead:
+		return
+	_dead = true
+	set_physics_process(false)
 	print("Игрок погиб")
 	get_tree().call_deferred("reload_current_scene")

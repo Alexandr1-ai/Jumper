@@ -3,8 +3,6 @@ extends Camera2D
 @export var player: Node2D
 @export var smooth: float = 5.0
 @export var camera_offset_y: float = 0
-@export var x_min: float = -180.0
-@export var x_max: float = 180.0
 
 var _highest_y: float = 0.0
 
@@ -19,10 +17,7 @@ func _ready() -> void:
 		return
 
 	_highest_y = player.global_position.y + camera_offset_y
-	global_position = Vector2(
-		clampf(player.global_position.x, x_min, x_max),
-		_highest_y
-	)
+	global_position = Vector2(player.global_position.x, _highest_y)
 	make_current()
 
 func _physics_process(delta: float) -> void:
@@ -35,5 +30,4 @@ func _physics_process(delta: float) -> void:
 
 	var t := clampf(smooth * delta, 0.0, 1.0)
 	var new_y := lerpf(global_position.y, _highest_y, t)
-	var target_x := clampf(player.global_position.x, x_min, x_max)
-	global_position = Vector2(target_x, new_y)
+	global_position = Vector2(player.global_position.x, new_y)

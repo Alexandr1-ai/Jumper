@@ -42,5 +42,3 @@ texture = SubResource("AtlasTexture_fdxir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Mushrooms" unique_id=1220556429]
 shape = SubResource("RectangleShape2D_m6c57")
-
-[connection signal="body_entered" from="Mushrooms" to="Mushrooms" method="_on_body_entered"]
