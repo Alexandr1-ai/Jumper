@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cdenbj3unxm0o" path="res://Scenes/die.tscn" id="8_die01"]
 [ext_resource type="Texture2D" uid="uid://biyrsbvjfaao8" path="res://Assets/2 Owlet_Monster/Owlet_Monster_Run_6.png" id="8_nb51f"]
 [ext_resource type="Texture2D" uid="uid://22yrmuxon3rh" path="res://Assets/2 Owlet_Monster/Owlet_Monster_Idle_4.png" id="9_nnt18"]
+[ext_resource type="PackedScene" uid="uid://bk04fqgt4vxat" path="res://Scenes/hearts_ui.tscn" id="13_rfjv2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jgtwh"]
 texture = ExtResource("2_wrm1d")
@@ -793,3 +794,5 @@ visible = false
 
 [node name="Die" parent="UI" unique_id=1257973371 instance=ExtResource("8_die01")]
 visible = false
+
+[node name="HeartsUI" parent="UI" unique_id=2113774222 instance=ExtResource("13_rfjv2")]

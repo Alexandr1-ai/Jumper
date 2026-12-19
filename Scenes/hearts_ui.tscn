@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bk04fqgt4vxat"]
+
+[ext_resource type="Script" uid="uid://x6xb0xvmnx07" path="res://Scripts/hearts_ui.gd" id="1_prdhl"]
+[ext_resource type="Texture2D" uid="uid://bgrv07mqj6ka" path="res://Assets/Minimal Pixel Heart UI Pack/Hearts/hearts_0.png" id="2_5dmtl"]
+[ext_resource type="Texture2D" uid="uid://ciriwvm0weo6w" path="res://Assets/Minimal Pixel Heart UI Pack/Hearts/hearts_1.png" id="3_03jbe"]
+[ext_resource type="Texture2D" uid="uid://bwgpcptru20ua" path="res://Assets/Minimal Pixel Heart UI Pack/Hearts/hearts_2.png" id="4_xibf7"]
+[ext_resource type="Texture2D" uid="uid://dxj6h18pmkjuc" path="res://Assets/Minimal Pixel Heart UI Pack/Hearts/hearts_3.png" id="5_grqjq"]
+
+[node name="HeartsUI" type="CanvasLayer" unique_id=2113774222]
+layer = 10
+script = ExtResource("1_prdhl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1822167335]
+offset_left = -12.999996
+offset_top = -139.0
+offset_right = 135.0
+offset_bottom = -99.0
+scale = Vector2(10, 10)
+theme_override_constants/separation = 8
+
+[node name="HeartZero" type="TextureRect" parent="HBoxContainer" unique_id=2105559801]
+layout_mode = 2
+texture = ExtResource("2_5dmtl")
+stretch_mode = 5
+
+[node name="Heart1" type="TextureRect" parent="HBoxContainer" unique_id=381699174]
+layout_mode = 2
+texture = ExtResource("3_03jbe")
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="HBoxContainer" unique_id=2007506807]
+layout_mode = 2
+texture = ExtResource("4_xibf7")
+stretch_mode = 5
+
+[node name="HeartFull" type="TextureRect" parent="HBoxContainer" unique_id=2136950888]
+layout_mode = 2
+texture = ExtResource("5_grqjq")
+stretch_mode = 5

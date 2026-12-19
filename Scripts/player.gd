@@ -11,7 +11,11 @@ var _invulnerable_time: float = 0.0
 var _dead: bool = false
 
 @onready var anim = $AnimatedSprite2D
+@onready var hearts_ui = get_parent().get_node_or_null("UI/HeartsUI")
 
+func _ready() -> void:
+	if hearts_ui:
+		hearts_ui.set_health.call_deferred(health)
 
 func _physics_process(delta: float) -> void:
 	_update_invulnerability(delta)
@@ -78,6 +82,9 @@ func _item_health(amount: int) -> void:
 	anim.play("hurt")
 	health -= amount
 	print("Здоровье: ", health)
+	
+	if hearts_ui:
+		hearts_ui.set_health(health)
 
 	if health <= 0:
 		die()
