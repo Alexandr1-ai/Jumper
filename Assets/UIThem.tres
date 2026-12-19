@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b10tmkhxcq6js"]
+
+[ext_resource type="FontFile" uid="uid://oqykawy35pwa" path="res://addons/Fonts/PixCyrillic-AShortHikeEdition.ttf" id="1_70ew5"]
+
+[resource]
+default_font = ExtResource("1_70ew5")
+default_font_size = 24
