@@ -10,6 +10,9 @@ var _invulnerable: bool = false
 var _invulnerable_time: float = 0.0
 var _dead: bool = false
 
+@onready var anim = $AnimatedSprite2D
+
+
 func _physics_process(delta: float) -> void:
 	_update_invulnerability(delta)
 
@@ -18,13 +21,22 @@ func _physics_process(delta: float) -> void:
 
 	if (Input.is_action_just_pressed("w") or Input.is_action_just_pressed("space")) and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		anim.play("jump")
 
 	if Input.is_action_pressed("a"):
 		velocity.x = -SPEED
+		$AnimatedSprite2D.flip_h = true
+		if velocity.y == 0:
+			anim.play("walk")
 	elif Input.is_action_pressed("d"):
 		velocity.x = SPEED
+		$AnimatedSprite2D.flip_h = false
+		if velocity.y == 0:
+			anim.play("walk")
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * 10.0 * delta)
+		if velocity.y == 0:
+			anim.play("worth")
 
 	move_and_slide()
 	_check_fall_death()
@@ -63,6 +75,7 @@ func _item_health(amount: int) -> void:
 		return
 	_invulnerable = true
 	_invulnerable_time = INVULNERABILITY_TIME
+	anim.play("hurt")
 	health -= amount
 	print("Здоровье: ", health)
 
@@ -77,6 +90,8 @@ func die() -> void:
 		return
 	_dead = true
 	set_physics_process(false)
+	anim.play("death")
+	anim.process_mode = Node.PROCESS_MODE_ALWAYS
 	print("Игрок погиб")
 	var die_menu: Node = get_parent().get_node_or_null("UI/Die")
 	if die_menu != null:
