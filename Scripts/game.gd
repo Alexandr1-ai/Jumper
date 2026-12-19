@@ -3,7 +3,6 @@ extends Node2D
 const PLATFORM_SCENE_PATH := "res://Scenes/platforms.tscn"
 
 @export var platforms: Node2D
-
 @export var min_y_gap: float = 50.0
 @export var max_y_gap: float = 80.0
 @export var x_range: float = 60.0

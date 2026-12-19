@@ -3,18 +3,16 @@ extends CharacterBody2D
 const SPEED = 150.0
 const JUMP_VELOCITY = -420.0
 const FALL_DEATH_MARGIN := 80.0
+const INVULNERABILITY_TIME := 1.0
 
 var health: int = 3
 var _invulnerable: bool = false
+var _invulnerable_time: float = 0.0
 var _dead: bool = false
 
-func _ready() -> void:
-	add_to_group("player")
-
-	if has_node("VisibleOnScreenNotifier2D"):
-		$VisibleOnScreenNotifier2D.screen_exited.connect(_on_screen_exited)
-
 func _physics_process(delta: float) -> void:
+	_update_invulnerability(delta)
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -53,26 +51,18 @@ func _check_fall_death() -> void:
 	if global_position.x > center.x + half_w + FALL_DEATH_MARGIN:
 		die()
 
-func _on_screen_exited() -> void:
-	if _dead:
+func _update_invulnerability(delta: float) -> void:
+	if not _invulnerable:
 		return
-
-	var cam := get_viewport().get_camera_2d()
-	if cam == null:
-		die()
-		return
-
-	var center := cam.get_screen_center_position()
-	var half_h := get_viewport_rect().size.y / 2.0 / cam.zoom.y
-	if global_position.y < center.y - half_h:
-		return
-
-	die()
+	_invulnerable_time -= delta
+	if _invulnerable_time <= 0.0:
+		_invulnerable = false
 
 func _item_health(amount: int) -> void:
 	if _dead or _invulnerable:
 		return
 	_invulnerable = true
+	_invulnerable_time = INVULNERABILITY_TIME
 	health -= amount
 	print("Здоровье: ", health)
 
@@ -81,8 +71,6 @@ func _item_health(amount: int) -> void:
 		return
 
 	velocity.y = -300
-	await get_tree().create_timer(1.0).timeout
-	_invulnerable = false
 
 func die() -> void:
 	if _dead:
@@ -90,4 +78,6 @@ func die() -> void:
 	_dead = true
 	set_physics_process(false)
 	print("Игрок погиб")
-	get_tree().call_deferred("reload_current_scene")
+	var die_menu: Node = get_parent().get_node_or_null("UI/Die")
+	if die_menu != null:
+		die_menu.open()

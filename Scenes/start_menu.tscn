@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bgh2yr48ui3k6"]
 
 [ext_resource type="Script" uid="uid://clpk57wmpp4x2" path="res://Scripts/start_menu.gd" id="1_juhg0"]
-[ext_resource type="PackedScene" uid="uid://bbwcvqdvl5uuj" path="res://Scenes/game.tscn" id="2_jgtwh"]
 
 [node name="StartMenu" type="Control" unique_id=1001162667]
 layout_mode = 3
@@ -29,9 +28,6 @@ stretch = true
 handle_input_locally = false
 size = Vector2i(648, 1152)
 render_target_update_mode = 4
-
-[node name="Game" parent="SubViewportContainer/SubViewport" unique_id=2048006774 instance=ExtResource("2_jgtwh")]
-position = Vector2(5, -1)
 
 [node name="Dim" type="ColorRect" parent="." unique_id=54706735]
 layout_mode = 1

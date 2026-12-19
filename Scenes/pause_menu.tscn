@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://d2hqi57lq7lpp"]
+
+[ext_resource type="Script" uid="uid://dsdrvpnyqo6e4" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
+
+[node name="PauseMenu" type="Control" unique_id=768881074]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_emv3i")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1450497867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1344686073]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.49998
+offset_top = -20.0
+offset_right = 190.5
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=1492237045]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Продолжить"
+
+[node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=922414415]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Начать заново"
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=374200079]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Главное меню"
+
+[connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
