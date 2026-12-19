@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bh8fx6ovrfa1w"]
+
+[ext_resource type="Script" uid="uid://d1f2m7adic2ov" path="res://Scripts/score_ui.gd" id="1_slsms"]
+
+[node name="ScoreUi" type="CanvasLayer" unique_id=1566256678]
+script = ExtResource("1_slsms")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1573875055]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 80.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 2
+vertical_alignment = 1

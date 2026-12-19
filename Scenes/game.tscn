@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://biyrsbvjfaao8" path="res://Assets/2 Owlet_Monster/Owlet_Monster_Run_6.png" id="8_nb51f"]
 [ext_resource type="Texture2D" uid="uid://22yrmuxon3rh" path="res://Assets/2 Owlet_Monster/Owlet_Monster_Idle_4.png" id="9_nnt18"]
 [ext_resource type="PackedScene" uid="uid://bk04fqgt4vxat" path="res://Scenes/hearts_ui.tscn" id="13_rfjv2"]
+[ext_resource type="PackedScene" uid="uid://bh8fx6ovrfa1w" path="res://Scenes/score_ui.tscn" id="14_scoreui"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jgtwh"]
 texture = ExtResource("2_wrm1d")
@@ -787,7 +788,10 @@ player = NodePath("../Player")
 [node name="Platforms" type="Node2D" parent="." unique_id=2005756592]
 position = Vector2(289, 187)
 
+[node name="ScoreUI" parent="." unique_id=1566256678 instance=ExtResource("14_scoreui")]
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=1837429501]
+layer = 2
 
 [node name="PauseMenu" parent="UI" unique_id=768881074 instance=ExtResource("7_1l0tm")]
 visible = false

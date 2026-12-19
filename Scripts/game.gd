@@ -1,6 +1,7 @@
 extends Node2D
 
 const PLATFORM_SCENE_PATH := "res://Scenes/platforms.tscn"
+const SCORE_STEP_PX := 50.0
 
 @export var platforms: Node2D
 @export var min_y_gap: float = 50.0
@@ -12,9 +13,12 @@ const PLATFORM_SCENE_PATH := "res://Scenes/platforms.tscn"
 var _platform_scene: PackedScene
 var _last_spawn_y: float = 100.0
 var _last_spawn_x: float = 0.0
+var _score_threshold_y: float = 0.0
+var _score_started: bool = false
 
 func _ready() -> void:
 	randomize()
+	ScoreManager.reset_current()
 
 	if platforms == null:
 		platforms = get_node_or_null("Platforms")
@@ -35,6 +39,8 @@ func _ready() -> void:
 
 	_last_spawn_y = 100.0
 	_last_spawn_x = 0.0
+	_score_threshold_y = 0.0
+	_score_started = false
 
 	for i in 8:
 		spawn_next()
@@ -48,6 +54,15 @@ func _process(_delta: float) -> void:
 		return
 
 	var cam_local := platforms.to_local(cam.get_screen_center_position())
+
+	# Начисление очков по подъёму камеры
+	if not _score_started:
+		_score_started = true
+		_score_threshold_y = cam_local.y
+	while cam_local.y < _score_threshold_y:
+		_score_threshold_y -= SCORE_STEP_PX
+		ScoreManager.add_point()
+
 	var threshold := cam_local.y - spawn_ahead
 	while _last_spawn_y > threshold:
 		spawn_next()
